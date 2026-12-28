@@ -1,0 +1,1 @@
+Letakkan ev_energy_model.pkl milikmu di folder ini. File model tidak disertakan dalam ZIP.

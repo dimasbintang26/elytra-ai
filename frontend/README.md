@@ -1,0 +1,1 @@
+Frontend ELYTRA AI. Run from this folder using `py -3 -m http.server 5500`. Open http://127.0.0.1:5500. Loading video path: `assets/loading-screen.mp4`. If absent, logo intro fallback appears for six seconds. See project root README.md for full setup and feature limitations.

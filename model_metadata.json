@@ -1,0 +1,15 @@
+{
+    "model_name": "EVision AI",
+    "algorithm": "Random Forest Regressor",
+    "target": "Trip Energy Consumption",
+    "features": [
+        "Trip Distance",
+        "Time of Day",
+        "Day of the Week",
+        "Trip Time Length"
+    ],
+    "n_estimators": 300,
+    "mae": 0.8672501358475265,
+    "rmse": 1.2554928311539932,
+    "r2": 0.826564501518958
+}

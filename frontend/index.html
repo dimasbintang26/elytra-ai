@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eef3f8" />
+  <title>ELYTRA AI — Electric Mobility Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="introScreen" class="intro-screen" aria-label="ELYTRA AI intro">
+    <video id="introVideo" class="intro-video" autoplay muted playsinline preload="auto">
+      <source src="assets/loading-screen.mp4" type="video/mp4">
+    </video>
+    <div class="intro-fallback" hidden><img src="assets/elytra-wordmark.webp" alt="ELYTRA AI"><i></i></div>
+    
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="ELYTRA AI Home">
+        <img src="assets/elytra-wordmark.webp" alt="ELYTRA AI">
+        
+      </a>
+
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>Home</span></button>
+        <button class="nav-item" data-page="trip-planner"><span class="nav-icon">⌖</span><span>Trip Planner</span></button>
+        <button class="nav-item" data-page="vehicles"><span class="nav-icon">▱</span><span>My Vehicles</span></button>
+        <button class="nav-item" data-page="prediction"><span class="nav-icon">⌁</span><span>Energy Prediction</span></button>
+        <button class="nav-item" data-page="analytics"><span class="nav-icon">▥</span><span>Journey Analysis</span></button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span><span>Trip History</span></button>
+        <button class="nav-item" data-page="charging"><span class="nav-icon">ϟ</span><span>Charging Stations</span></button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span><span>Journey Reports</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="nav-caption">PLATFORM</div>
+        <button class="nav-item" data-page="about"><span class="nav-icon">ⓘ</span><span>About ELYTRA</span></button>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+        <div class="sidebar-status"><span class="status-dot"></span><span><b>System status</b><small id="sidebarStatusText">Checking connection</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="pageTitle">Home</b></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Search vehicles, trips..." /></label>
+          <span class="connection-pill"><span class="status-dot"></span><span id="connectionText">API not connected</span></span>
+          <button class="icon-button" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme">☾</button>
+          <div class="avatar">EA</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="page-home">
+          <div class="page-heading"><div><p class="eyebrow">ELECTRIC MOBILITY OVERVIEW</p><h1>Your journeys, at a glance.</h1><p class="muted">A summary of saved trips and your latest vehicle-planning activity.</p></div><button class="primary-button" data-go="trip-planner">Plan a journey</button></div>
+          <div class="metric-grid home-metrics">
+            <article class="metric-card"><span class="metric-label">Saved journeys</span><strong id="homePredictionCount">0</strong><div class="metric-foot">Stored in this browser</div></article>
+            <article class="metric-card"><span class="metric-label">Total distance planned</span><strong id="homeVehicleCount">—</strong><div class="metric-foot">Sum of saved route distances</div></article>
+            <article class="metric-card"><span class="metric-label">Average journey distance</span><strong id="homeLatestDistance">—</strong><div class="metric-foot">Across saved journeys</div></article>
+            <article class="metric-card"><span class="metric-label">Latest model output</span><strong id="homeLatestPrediction">—</strong><div class="metric-foot">Raw model target · unit follows training</div></article>
+          </div>
+          <div class="dashboard-grid home-dashboard-grid">
+            <article class="panel chart-panel span-2"><div class="panel-head"><div><h2>Journey distance history</h2><p>Distance for each saved trip, oldest to newest.</p></div><span class="subtle-chip">km</span></div><div id="homeChart" class="home-distance-chart"><div class="chart-empty"><b>No saved journeys yet</b><p>Your distance chart will appear after the first completed prediction.</p></div></div></article>
+            <article class="panel"><div class="panel-head"><div><h2>Latest journey</h2><p>Most recently saved prediction</p></div></div><div id="homeLatestTrip" class="home-latest-trip"><div class="empty-table"><b>No journey saved</b><p>Start by planning a route.</p></div></div><button class="secondary-button full" data-go="analytics">Analyse this journey</button></article>
+            <article class="panel"><div class="panel-head"><div><h2>Model connection</h2><p>Backend availability</p></div></div><div class="model-status-card"><b id="modelStatusText">Checking model…</b><p>Connection status is checked through the backend API.</p></div><div class="home-actions"><button class="secondary-button" data-go="vehicles">My vehicles</button><button class="secondary-button" data-go="history">Trip history</button></div></article>
+            <article class="panel span-2"><div class="panel-head"><div><h2>Recent journeys</h2><p>Open a journey to inspect its individual analysis.</p></div><button class="text-button" data-go="history">View all ↗</button></div><div id="homeRecentRecords"><div class="empty-table"><b>No predictions saved</b><p>Run a model prediction to record a journey.</p></div></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-trip-planner">
+          <div class="page-heading"><div><p class="eyebrow">JOURNEY WORKSPACE</p><h1>Plan your electric journey.</h1><p class="muted">Explore routes and understand the energy implications before you go.</p></div><span class="demo-tag">MAP PREVIEW</span></div><div class="journey-flow"><div class="flow-step current"><span>01</span><div><b>Plan route</b><small>Choose vehicle and destination</small></div></div><i></i><div class="flow-step"><span>02</span><div><b>Review options</b><small>Compare shortest, recommended, fastest</small></div></div><i></i><div class="flow-step"><span>03</span><div><b>Predict energy</b><small>Review energy and remaining SoC</small></div></div></div>
+          <div class="planner-layout">
+            <aside class="panel route-panel"><div class="panel-head"><div><h2>Route details</h2><p>Set your journey parameters</p></div></div>
+              <label class="field-label">Origin</label><input class="field" id="originInput" placeholder="Enter starting location" value="Bandung, Indonesia">
+              <label class="field-label">Destination</label><input class="field" id="destinationInput" placeholder="Enter destination" value="Jakarta, Indonesia">
+              <button class="secondary-button full" id="showRoute">Show route on map</button>
+              <div class="field-divider"></div>
+              <label class="field-label">Selected vehicle</label><select class="field" id="plannerVehicle"><option value="">Choose vehicle (optional)</option></select>
+              <label class="field-label">Starting battery (SoC)</label><div class="input-with-unit"><input class="field" id="plannerSoc" type="number" min="1" max="100" value="80"><span>%</span></div>
+              <label class="field-label">Departure time</label><input class="field" id="plannerDeparture" type="datetime-local">
+              <label class="field-label">Quick route selection</label><div class="route-preference" id="routePreference"><button type="button" data-route-mode="recommended" class="active">Recommended</button><button type="button" data-route-mode="shortest">Shortest</button><button type="button" data-route-mode="fastest">Fastest</button></div>
+              <div id="routeAlternatives" class="route-alternatives"></div>
+              <div class="route-stats"><div><small>Distance</small><b id="routeDistance">—</b></div><div><small>Est. duration</small><b id="routeDuration">—</b></div></div>
+              <div class="energy-estimate"><small>Model energy output</small><b id="routeEnergy">Awaiting route</b><p id="routeBatteryNote">Choose a vehicle and calculate a route to prepare the prediction.</p></div>
+              <button class="primary-button full" id="plannerPredict" type="button" disabled>Predict this journey</button>
+              <button class="secondary-button full" id="findRouteChargers" type="button" disabled>Find chargers along route</button>
+              <p class="micro-note">Map tiles and routing search require an internet connection. Route availability depends on the map service.</p>
+            </aside>
+            <div class="map-panel"><div id="map"></div><div class="map-overlay"><span class="map-live-dot"></span> OpenStreetMap preview <span class="map-separator">·</span> Route search via OSRM</div><div class="map-controls"><button id="mapZoomIn">+</button><button id="mapZoomOut">−</button></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-vehicles">
+          <div class="page-heading"><div><p class="eyebrow">VEHICLE DATABASE</p><h1>Explore electric vehicles.</h1><p class="muted">Browse specifications and select a vehicle for journey context.</p></div><span class="demo-tag">DATABASE CONNECTION</span></div>
+          <div class="toolbar"><input class="field search-field" id="vehicleSearch" placeholder="Search brand or model..."><select class="field filter-field" id="brandFilter"><option value="">All brands</option></select><span class="result-count" id="vehicleCount">Waiting for vehicles.json</span><button class="primary-button" id="openManualVehicle">+ Add vehicle manually</button></div>
+          <div class="garage-strip"><div><b>My Garage</b><p>Vehicles saved on this device, including your custom entries.</p></div><div id="garageList" class="garage-list">No vehicles saved yet.</div></div>
+          <div id="manualVehiclePanel" class="panel manual-vehicle-panel" hidden>
+            <div class="panel-head"><div><h2>Add your electric vehicle</h2><p>Enter the specifications available to you. Unknown fields can be left blank.</p></div><button class="text-button" id="closeManualVehicle">Close ×</button></div>
+            <form id="manualVehicleForm" class="manual-form">
+              <label class="field-label">Brand *</label><input class="field" name="brand" required placeholder="e.g. Tesla">
+              <label class="field-label">Model *</label><input class="field" name="model" required placeholder="e.g. Model 3 Long Range">
+              <label class="field-label">Battery capacity (kWh)</label><input class="field" name="battery_gross_kwh" type="number" min="0" step="any">
+              <label class="field-label">Range (km)</label><input class="field" name="range_km" type="number" min="0" step="any">
+              <label class="field-label">Efficiency (Wh/km)</label><input class="field" name="efficiency_wh_per_km" type="number" min="0" step="any">
+              <label class="field-label">Fast charging (kW)</label><input class="field" name="fast_charging_power_kw" type="number" min="0" step="any">
+              <label class="field-label">Drivetrain</label><input class="field" name="drivetrain" placeholder="e.g. AWD">
+              <button class="primary-button" type="submit">Save to My Garage</button>
+            </form>
+          </div>
+          <div class="vehicle-grid" id="vehicleGrid"><div class="empty-state"><b>Vehicle database not loaded</b><p>Place your existing vehicles.json file in this frontend folder.</p></div></div>
+        </section>
+
+        <section class="page" id="page-prediction">
+          <div class="page-heading"><div><p class="eyebrow">MACHINE LEARNING WORKSPACE</p><h1>Estimate journey energy.</h1><p class="muted">Get a model estimate and a separate vehicle-spec battery outlook for your selected route.</p></div><span class="demo-tag">CONNECTED MODEL API</span></div><div class="journey-flow"><div class="flow-step done"><span>01</span><div><b>Route selected</b><small>Imported from Trip Planner</small></div></div><i></i><div class="flow-step current"><span>02</span><div><b>Run prediction</b><small>Send journey features to the model</small></div></div><i></i><div class="flow-step"><span>03</span><div><b>Review battery</b><small>Check estimated remaining SoC</small></div></div></div>
+          <div class="prediction-layout">
+            <article class="panel form-panel"><div class="panel-head"><div><h2>Journey parameters</h2><p>Journey details are imported from Trip Planner. Review them before running the model.</p></div></div>
+              <form id="predictionForm">
+                <label class="field-label">Trip distance</label><div class="input-with-unit"><input class="field" id="tripDistance" type="number" min="0" step="any" placeholder="e.g. 25" required><span>km*</span></div>
+                <label class="field-label">Time of day (model numeric encoding)</label><input class="field" id="timeOfDay" type="number" step="any" placeholder="Requires training encoding" required>
+                <label class="field-label">Day of the week (model numeric encoding)</label><input class="field" id="dayOfWeek" type="number" step="any" placeholder="Requires training encoding" required>
+                <label class="field-label">Trip time length (training unit)</label><div class="input-with-unit"><input class="field" id="tripLength" type="number" min="0" step="any" placeholder="Training duration unit" required><span>*</span></div>
+                <p class="micro-note" id="plannerContextNote">Start in Trip Planner to transfer your route, vehicle, and starting battery level automatically.</p>
+                <p class="micro-note">Model inputs must match the numeric encoding and duration unit used during training.</p>
+                <button class="primary-button full" type="submit" id="predictButton">Run energy prediction</button>
+              </form>
+            </article>
+            <article class="panel result-panel"><div class="panel-head"><div><h2>Prediction result</h2><p>Output returned by your backend API</p></div><span class="prediction-mark">ML</span></div><div class="result-placeholder" id="predictionResult"><div class="result-orbit">⌁</div><h3>Ready when you are</h3><p>Complete the journey parameters and run a prediction. Results will appear here when the backend is connected.</p></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-heading"><div><p class="eyebrow">SINGLE JOURNEY ANALYSIS</p><h1>Understand this journey.</h1><p class="muted">Inspect the route, model inputs, and vehicle-based battery outlook for one selected trip.</p></div><span class="demo-tag" id="analyticsDataStatus">NO JOURNEY SELECTED</span></div>
+          <div class="journey-select-panel panel"><div><label class="field-label" for="analysisJourneySelect">Journey to analyse</label><select class="field" id="analysisJourneySelect"><option value="">No saved journey</option></select></div><button class="secondary-button" data-go="trip-planner">Plan another journey</button></div>
+          <div id="journeyAnalysisContent"><div class="analysis-empty panel"><div class="empty-icon">⌁</div><h2>No journey selected</h2><p>Complete a prediction from Trip Planner. Its saved result will appear here as an individual journey analysis.</p><button class="primary-button" data-go="trip-planner">Start planning</button></div></div>
+        </section>
+
+        <section class="page" id="page-history">
+          <div class="page-heading"><div><p class="eyebrow">JOURNEY RECORDS</p><h1>Your trip history.</h1><p class="muted">Review your saved routes, vehicle context, and model estimates.</p></div><span class="demo-tag">BROWSER-SAVED RECORDS</span></div>
+          <article class="panel history-panel"><div class="panel-head"><div><h2>Saved predictions</h2><p>Prediction requests are stored locally in this browser.</p></div><button class="text-button" id="clearHistoryButton">Clear history</button></div><div id="historyTableHost"><div class="empty-table tall"><div class="empty-icon">◷</div><b>No predictions recorded yet</b><p>Run an energy prediction to create a record.</p></div></div></article>
+        </section>
+
+        <section class="page" id="page-charging">
+          <div class="page-heading"><div><p class="eyebrow">CHARGING NETWORK</p><h1>Find a place to recharge.</h1><p class="muted">Search public charging points near a location or around your planned route.</p></div></div>
+          <div class="panel charger-search"><label class="field-label">Search near</label><input class="field" id="chargerLocation" placeholder="City, address, or destination"><button class="primary-button" id="searchChargers">Find charging stations</button><p class="micro-note">Station information is sourced from OpenStreetMap contributors. Connector and power details appear only when provided by the source.</p></div>
+          <div id="chargerResults" class="charger-results"><div class="empty-state"><b>No search yet</b><p>Enter a location to find nearby charging stations.</p></div></div>
+        </section>
+        <section class="page" id="page-reports">
+          <div class="page-heading"><div><p class="eyebrow">JOURNEY DOCUMENTS</p><h1>Your journey reports.</h1><p class="muted">Create a printable summary of a saved prediction and its route context.</p></div></div>
+          <article class="panel"><div class="panel-head"><div><h2>Report builder</h2><p>Select a saved journey to prepare a PDF through your browser's Print → Save as PDF.</p></div></div><select class="field" id="reportRecord"></select><button class="primary-button" id="generateReport">Generate journey report</button><div id="reportPreview" class="report-preview">Choose a saved journey to preview its report.</div></article>
+        </section>
+        <section class="page" id="page-about">
+          <div class="about-intro about-intro-revised">
+            <div class="about-copy">
+              <div class="about-kicker">ABOUT ELYTRA <span>PROJECT OVERVIEW / 2026</span></div>
+              <h1>Making EV journeys<br><em>easier to understand.</em></h1>
+              <p>Planning an electric-vehicle trip involves more than knowing the distance. The vehicle, the route, and the conditions of a journey all shape how much energy may be needed. ELYTRA brings those pieces into one place, so the estimate has context—not just a number.</p>
+            </div>
+            <div class="about-brand-lockup">
+              <img src="assets/elytra-wordmark.webp" alt="ELYTRA AI">
+              <span>INTELLIGENCE FOR EVERY ELECTRIC JOURNEY.</span>
+            </div>
+          </div>
+
+          <div class="about-facts about-facts-revised">
+            <div><small>01 / PLAN</small><b>Choose a vehicle and route</b></div>
+            <div><small>02 / ESTIMATE</small><b>Use a trained ML model</b></div>
+            <div><small>03 / REVIEW</small><b>Understand the battery outlook</b></div>
+            <div><small>04 / KEEP</small><b>Save each planned journey</b></div>
+          </div>
+
+          <section class="about-editorial">
+            <div class="about-section-heading"><span>01</span><div><h2>From route to estimate</h2><p>A practical sequence for preparing an electric journey.</p></div></div>
+            <div class="about-process">
+              <article><span>01 / VEHICLE</span><h3>Start with the car</h3><p>Select a vehicle from the catalogue or enter its specifications yourself. The battery capacity and efficiency values help calculate the battery outlook when those details are available.</p></article>
+              <article><span>02 / JOURNEY</span><h3>Set your route</h3><p>Enter where you are leaving from and where you are going. Compare the available road routes, then choose the one you actually intend to drive.</p></article>
+              <article><span>03 / MODEL</span><h3>Estimate demand</h3><p>The trained Random Forest receives the four journey inputs it was built for: distance, time of day, day of week, and trip time length.</p></article>
+              <article><span>04 / DECISION</span><h3>Review before you go</h3><p>See the model output alongside a separate vehicle-based battery estimate. Save the result to revisit the route later.</p></article>
+            </div>
+          </section>
+
+          <section class="about-editorial about-method">
+            <div class="about-section-heading"><span>02</span><div><h2>Two numbers. Two different jobs.</h2><p>ELYTRA keeps the machine-learning result separate from the battery calculation.</p></div></div>
+            <div class="method-columns">
+              <article><div class="method-label">01 — MACHINE LEARNING</div><h3>What the model predicts</h3><p>The Random Forest uses patterns learned from its training dataset to estimate the target for the journey inputs. Its output is shown in the dataset's original target unit. It is not labelled as kWh unless that unit is verified from the training source.</p><div class="method-foot">DISTANCE / TIME OF DAY / DAY OF WEEK / TRIP TIME LENGTH</div></article>
+              <article><div class="method-label">02 — VEHICLE-BASED CALCULATION</div><h3>What the battery may use</h3><p>When the selected vehicle has a known efficiency value, ELYTRA multiplies that figure by the route distance to estimate energy demand. The estimate is then compared with gross battery capacity and starting SoC to provide an approximate arrival charge.</p><div class="method-foot">WH/KM × DISTANCE · BATTERY CAPACITY · STARTING SOC</div></article>
+            </div>
+            <div class="about-callout"><b>Why separate them?</b><p>The model output comes from learned dataset patterns. The battery estimate comes from vehicle specifications and a simple energy calculation. They are related to the same trip, but they are not interchangeable measurements.</p></div>
+          </section>
+
+          <section class="about-editorial about-sources">
+            <div class="about-section-heading"><span>03</span><div><h2>Where the information comes from</h2><p>Each source contributes a specific part of the journey plan.</p></div></div>
+            <div class="source-table">
+              <div><b>Vehicle catalogue</b><span>Battery, efficiency, range, drivetrain, and other specifications where supplied by the dataset.</span><small>REFERENCE DATA</small></div>
+              <div><b>OpenStreetMap + Photon</b><span>Searches for place names and converts route endpoints into map locations.</span><small>GEOCODING</small></div>
+              <div><b>OSRM routing</b><span>Provides road geometry, route distance, and estimated travel duration.</span><small>ROUTE ESTIMATE</small></div>
+              <div><b>Browser trip history</b><span>Keeps saved journey inputs and results on this device's browser.</span><small>LOCAL STORAGE</small></div>
+            </div>
+          </section>
+
+          <section class="about-editorial about-limitations">
+            <div class="about-section-heading"><span>04</span><div><h2>Read the estimate with context</h2><p>What the current version can—and cannot—tell you.</p></div></div>
+            <div class="about-limit-grid">
+              <article><b>Model output</b><p>Its unit and numeric category encodings must match the original training notebook. The model score is a training/evaluation metric, not a guarantee for an individual trip.</p></article>
+              <article><b>Battery outlook</b><p>Uses catalogue efficiency and gross capacity. Usable capacity, battery condition, speed, traffic, elevation, temperature, and cabin climate can change real consumption.</p></article>
+              <article><b>Route duration</b><p>Is a routing-service estimate. It should not be read as live traffic or a promise of arrival time.</p></article>
+              <article><b>Vehicle telemetry</b><p>This web version does not connect to the car's live battery, current, voltage, speed, or GPS sensors.</p></article>
+            </div>
+          </section>
+                    <article class="panel tech-panel"><div class="panel-head"><div><h2>Technology foundation</h2><p>Current project architecture</p></div></div><div class="tech-list"><span>HTML / CSS / JavaScript <small>Frontend</small></span><span>Python + FastAPI <small>Backend API</small></span><span>Scikit-learn <small>Machine learning</small></span><span>EV specification dataset <small>Vehicle information</small></span><span>Map services <small>Route visualization</small></span></div></article>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings.</h1><p class="muted">Configure the frontend connection and appearance.</p></div></div>
+          <article class="panel settings-panel"><h2>Backend connection</h2><p class="muted">Enter the base URL of your FastAPI backend. Example: http://127.0.0.1:8000</p><input class="field" id="apiUrlInput" placeholder="http://127.0.0.1:8000"><button class="primary-button" id="saveApiUrl">Save API URL</button><p class="micro-note">The frontend uses GET /health, GET /api/model-status, and POST /api/predict from the supplied FastAPI backend.</p></article>
+          <article class="panel settings-panel"><h2>Appearance</h2><p class="muted">Switch between light and dark themes.</p><button class="secondary-button" id="settingsThemeToggle">Toggle theme</button></article>
+        </section>
+
+        <footer class="footer"><span>© 2026 ELYTRA AI · Electric Mobility Intelligence</span><span>Live API + local browser records</span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
