@@ -1,5 +1,5 @@
 const API_DEFAULT = "https://elytra-ai-api.vercel.app";
-let apiBase=localStorage.getItem("elytra_api_base")||API_DEFAULT;
+let apiBase = API_DEFAULT;
 let mapInstance=null, routeLayers=[], routeMarkers=[], currentRoutes=[], selectedRouteIndex=0, routeMode="recommended", routeContext=null;
 let vehicleData=[], selectedVehicle=null;
 const pageNames={home:"Home","trip-planner":"Trip Planner",vehicles:"My Vehicles",prediction:"Energy Prediction",analytics:"Journey Analysis",history:"Trip History",charging:"Charging Stations",reports:"Journey Reports",about:"About ELYTRA",settings:"Settings"};
