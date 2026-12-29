@@ -6,7 +6,8 @@ import math
 import joblib
 import pandas as pd
 import sklearn
-from huggingface_hub import hf_hub_download
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -17,8 +18,12 @@ MODEL_PATH = Path(
     )
 )
 
-MODEL_REPO = "dimasbintang2603/elytra-ai-model"
-MODEL_FILENAME = "ev_energy_model.pkl"
+MODEL_URL = (
+    "https://huggingface.co/dimasbintang2603/"
+    "elytra-ai-model/resolve/main/ev_energy_model.pkl"
+)
+
+TEMP_MODEL_PATH = Path("/tmp/ev_energy_model.pkl")
 
 FEATURES = [
     "Trip Distance",
@@ -29,19 +34,37 @@ FEATURES = [
 
 
 def get_model_path():
-    # Gunakan model lokal jika tersedia.
+    # Prioritaskan model lokal jika tersedia.
     if MODEL_PATH.exists():
         return MODEL_PATH
 
-    # Jika tidak ada, unduh dari Hugging Face.
+    # Gunakan file yang sudah pernah diunduh.
+    if TEMP_MODEL_PATH.exists():
+        return TEMP_MODEL_PATH
+
+    # Unduh model langsung ke /tmp.
     try:
-        downloaded_path = hf_hub_download(
-            repo_id=MODEL_REPO,
-            filename=MODEL_FILENAME,
-            repo_type="model",
-            cache_dir="/tmp/elytra-ai-hf-cache",
+        request = Request(
+            MODEL_URL,
+            headers={
+                "User-Agent": "ELYTRA-AI/1.0",
+                "Accept": "application/octet-stream",
+            },
         )
-        return Path(downloaded_path)
+
+        temp_download = TEMP_MODEL_PATH.with_suffix(".part")
+
+        with urlopen(request, timeout=180) as response:
+            with open(temp_download, "wb") as file:
+                while True:
+                    chunk = response.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    file.write(chunk)
+
+        temp_download.replace(TEMP_MODEL_PATH)
+
+        return TEMP_MODEL_PATH
 
     except Exception as error:
         raise RuntimeError(
@@ -64,7 +87,6 @@ def load_model():
             f"Model tidak ditemukan: {model_path}"
         )
 
-    # Muat model.
     model = joblib.load(model_path)
 
     model_features = getattr(
