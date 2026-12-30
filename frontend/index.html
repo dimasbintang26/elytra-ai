@@ -25,10 +25,10 @@
   </div>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#home" aria-label="ELYTRA AI Home">
-        <img src="assets/elytra-wordmark.webp" alt="ELYTRA AI">
-        
-      </a>
+      <div class="sidebar-brand-row">
+        <a class="brand" href="#home" aria-label="ELYTRA AI Home"><img src="assets/elytra-wordmark.webp" alt="ELYTRA AI"></a>
+        <button class="sidebar-collapse" id="sidebarCollapse" type="button" title="Collapse sidebar" aria-label="Collapse sidebar"><span>‹</span></button>
+      </div>
 
       <div class="nav-caption">WORKSPACE</div>
       <nav class="nav-list" aria-label="Main navigation">
@@ -58,7 +58,13 @@
           <label class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Search vehicles, trips..." /></label>
           <span class="connection-pill"><span class="status-dot"></span><span id="connectionText">API not connected</span></span>
           <button class="icon-button" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme">☾</button>
-          <div class="avatar">EA</div>
+          <div class="language-wrap">
+            <button class="language-button" id="languageToggle" type="button" aria-label="Change language" aria-expanded="false" title="Change language"><span class="language-symbol">文</span><span id="languageCode">EN</span><span class="language-chevron">⌄</span></button>
+            <div class="language-menu" id="languageMenu" hidden>
+              <button type="button" data-language="en"><span>🇬🇧</span> English <span class="language-check">✓</span></button>
+              <button type="button" data-language="id"><span>🇮🇩</span> Bahasa Indonesia <span class="language-check">✓</span></button>
+            </div>
+          </div>
         </div>
       </header>
 
