@@ -82,6 +82,51 @@ def geocode(q: str):
         ) from error
 
 
+@app.get("/api/chargers")
+def chargers(lat: float, lon: float):
+    """Proxy OpenStreetMap Overpass requests through the backend."""
+    if not (-90 <= lat <= 90) or not (-180 <= lon <= 180):
+        raise HTTPException(status_code=400, detail="Invalid latitude or longitude.")
+
+    query = (
+        "[out:json][timeout:25];"
+        f"(node[amenity=charging_station](around:15000,{lat},{lon});"
+        f"way[amenity=charging_station](around:15000,{lat},{lon});"
+        f"relation[amenity=charging_station](around:15000,{lat},{lon}););"
+        "out center tags;"
+    )
+    from urllib.parse import urlencode
+    request = Request(
+        "https://overpass-api.de/api/interpreter",
+        data=urlencode({"data": query}).encode("utf-8"),
+        headers={
+            "User-Agent": "ELYTRA-AI/1.0 (charging station finder)",
+            "Accept": "application/json",
+            "Content-Type": "application/x-www-form-urlencoded",
+        },
+        method="POST",
+    )
+
+    try:
+        with urlopen(request, timeout=35) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except HTTPError as error:
+        raise HTTPException(
+            status_code=502,
+            detail=f"OpenStreetMap Overpass returned HTTP {error.code}.",
+        ) from error
+    except (URLError, TimeoutError, OSError) as error:
+        raise HTTPException(
+            status_code=502,
+            detail=f"Charging station service is temporarily unavailable: {error}",
+        ) from error
+    except json.JSONDecodeError as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Charging station service returned invalid JSON.",
+        ) from error
+
+
 @app.get("/api/model-status")
 def model_status():
     try:
