@@ -1,0 +1,46 @@
+/* 1. Panel lebih pekat, latar tidak mengganggu data */
+body{--surface:rgba(251,253,255,.97);--surface-2:rgba(236,242,251,.97)}
+[data-theme="dark"] body{--surface:rgba(14,25,48,.97);--surface-2:rgba(21,35,63,.97)}
+html body .main-area :is(.panel,.metric-card,.settings-panel,.journey-flow,.vehicle-card){background:var(--surface)}
+html body .main-area .metric-card.dark-card{background:#0d2f4e}
+
+/* 2. Up bar solid: konten lewat di bawahnya */
+html body .main-area .topbar{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:0 6px 20px rgba(20,35,70,.12);z-index:1100}
+html[data-theme="dark"] body .main-area .topbar{background:#0b1530;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+html body .sidebar{z-index:1200}
+
+/* 3. About ELYTRA */
+.ab{display:grid;gap:22px;font-size:14px;line-height:1.65}
+.ab h1,.ab h2,.ab h3,.ab strong{font-family:Manrope,sans-serif;line-height:1.2;margin:0}
+.ab p{margin:8px 0 0}
+.ab-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:54px 44px 90px;border-radius:26px;background:linear-gradient(140deg,#071a33,#0e3a5c);color:#fff}
+.ab-land{position:absolute;left:0;bottom:0;width:100%;height:52%}
+.ab-intro,.ab-demo{position:relative}
+.ab-intro h1{font-size:clamp(32px,4vw,56px);font-weight:800;letter-spacing:-.03em}
+.ab-intro p{max-width:520px;margin-top:18px;font-size:16px;color:#d3e3f2}
+.ab-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ab-btn{border:0;border-radius:40px;padding:13px 24px;font-weight:700;background:#9fecf2;color:#06243d}
+.ab-btn.ghost{background:#ffffff24;color:#fff}
+.ab-demo{background:#102f4ef2;border-radius:20px;padding:24px;box-shadow:0 24px 50px #0006}
+.ab-soc{display:flex;align-items:center;gap:14px;margin:14px 0}
+.ab-soc strong{font-size:34px}.ab-soc i{flex:1;height:8px;border-radius:8px;background:linear-gradient(90deg,#63d5e8 57%,#ffffff2b 57%)}
+.ab-demo svg{width:100%}
+.ab-demo dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.ab-demo dl div{background:#ffffff14;border-radius:12px;padding:10px}
+.ab dt{font-size:11px;color:#b9d0e6}.ab dd{margin:4px 0 0;font-weight:700}
+.ab-head{margin-top:26px}.ab-head h2,.ab-end h2{font-size:28px;letter-spacing:-.02em}
+.ab-head p{color:var(--muted)}
+.ab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.ab-grid.five{grid-template-columns:repeat(5,1fr)}
+.ab-card,.ab-steps li,.ab-stats{background:var(--surface);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.ab h3{font-size:16px}.ab-card p,.ab-steps p{color:var(--muted)}
+.ab-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;counter-reset:s;list-style:none}
+.ab-steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;margin-bottom:18px;border-radius:50%;background:#0e3a5c;color:#9fecf2;font-weight:800}
+.ab-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ab-dark,.ab-end{background:linear-gradient(135deg,#0a2442,#12486b);color:#fff;border-radius:20px;padding:30px}
+.ab-dark p,.ab-end p{color:#d3e3f2}
+.ab-formula{display:block;margin-top:18px;font-size:18px;color:var(--blue)}
+.ab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.ab-stats strong{display:block;font-size:36px;color:var(--blue)}
+.ab-end{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+@media(max-width:1200px){.ab-grid,.ab-grid.five,.ab-steps{grid-template-columns:repeat(2,1fr)}.ab-hero{grid-template-columns:1fr}}
+@media(max-width:600px){.ab-grid,.ab-grid.five,.ab-steps,.ab-duo{grid-template-columns:1fr}.ab-stats{grid-template-columns:1fr 1fr}.ab-hero{padding:30px 20px 70px}}

@@ -15,6 +15,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="premium.css" />
+  <link rel="stylesheet" href="revisi.css" />
 </head>
 <body>
   <div id="introScreen" class="intro-screen" aria-label="ELYTRA AI intro">
@@ -167,66 +168,35 @@
           <div class="page-heading"><div><p class="eyebrow">JOURNEY DOCUMENTS</p><h1>Your journey reports.</h1><p class="muted">Create a printable summary of a saved prediction and its route context.</p></div></div>
           <article class="panel"><div class="panel-head"><div><h2>Report builder</h2><p>Select a saved journey to prepare a PDF through your browser's Print → Save as PDF.</p></div></div><select class="field" id="reportRecord"></select><button class="primary-button" id="generateReport">Generate journey report</button><div id="reportPreview" class="report-preview">Choose a saved journey to preview its report.</div></article>
         </section>
-        <section class="page" id="page-about">
-          <div class="about-intro about-intro-revised">
-            <div class="about-copy">
-              <div class="about-kicker">ABOUT ELYTRA <span>PROJECT OVERVIEW / 2026</span></div>
-              <h1>Making EV journeys<br><em>easier to understand.</em></h1>
-              <p>Planning an electric-vehicle trip involves more than knowing the distance. The vehicle, the route, and the conditions of a journey all shape how much energy may be needed. ELYTRA brings those pieces into one place, so the estimate has context—not just a number.</p>
-            </div>
-            <div class="about-brand-lockup">
-              <img src="assets/elytra-wordmark.webp" alt="ELYTRA AI">
-              <span>INTELLIGENCE FOR EVERY ELECTRIC JOURNEY.</span>
-            </div>
-          </div>
+        <section class="page" id="page-about"><div class="ab">
+<div class="ab-hero">
+<svg class="ab-land" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#16466b" d="M0 230L190 120 300 185 470 60 640 200 790 130 930 205 1070 100 1200 170V300H0Z"/><path fill="#0c2c4a" d="M0 265L230 190 420 250 610 165 840 260 1010 205 1200 250V300H0Z"/><path fill="none" stroke="#63d5e8" stroke-width="5" stroke-linecap="round" d="M40 300C330 245 520 300 700 265S1010 235 1200 275"/></svg>
+<div class="ab-intro"><h1>Know your range before you leave.</h1>
+<p>ELYTRA combines your vehicle, route and a machine-learning model, so every electric journey starts with clear numbers instead of guesswork.</p>
+<div class="ab-actions"><button class="ab-btn" onclick="nav('trip-planner')">Plan a journey</button><button class="ab-btn ghost" onclick="nav('vehicles')">Browse vehicles</button></div></div>
+<div class="ab-demo"><span>Sample battery estimate for a 157 km trip</span><div class="ab-soc"><strong>80%</strong><i></i><strong>56.7%</strong></div>
+<svg viewBox="0 0 400 110" role="img" aria-label="Battery 80% to 56.7%"><path fill="#63d5e822" d="M0 15C80 22 120 38 200 42S330 68 400 72V110H0Z"/><path fill="none" stroke="#63d5e8" stroke-width="4" d="M0 15C80 22 120 38 200 42S330 68 400 72"/></svg>
+<dl><div><dt>Energy used</dt><dd>22.14 kWh</dd></div><div><dt>Gross capacity</dt><dd>94.9 kWh</dd></div><div><dt>Efficiency</dt><dd>141 Wh/km</dd></div></dl></div></div>
 
-          <div class="about-facts about-facts-revised">
-            <div><small>01 / PLAN</small><b>Choose a vehicle and route</b></div>
-            <div><small>02 / ESTIMATE</small><b>Use a trained ML model</b></div>
-            <div><small>03 / REVIEW</small><b>Understand the battery outlook</b></div>
-            <div><small>04 / KEEP</small><b>Save each planned journey</b></div>
-          </div>
+<div class="ab-head"><h2>One workspace for the whole journey</h2><p>From choosing a car to keeping a record of the trip.</p></div>
+<div class="ab-grid five"><article class="ab-card"><h3>Vehicle catalogue</h3><p>Compare battery, efficiency, range and drivetrain, or enter your own car.</p></article><article class="ab-card"><h3>Route planning</h3><p>Weigh the recommended, shortest and fastest road options.</p></article><article class="ab-card"><h3>Energy prediction</h3><p>A Random Forest model reads the pattern of your journey.</p></article><article class="ab-card"><h3>Charging stations</h3><p>Find places to recharge near you or along the route.</p></article><article class="ab-card"><h3>History and reports</h3><p>Revisit saved trips and build a journey report.</p></article></div>
 
-          <section class="about-editorial">
-            <div class="about-section-heading"><span>01</span><div><h2>From route to estimate</h2><p>A practical sequence for preparing an electric journey.</p></div></div>
-            <div class="about-process">
-              <article><span>01 / VEHICLE</span><h3>Start with the car</h3><p>Select a vehicle from the catalogue or enter its specifications yourself. The battery capacity and efficiency values help calculate the battery outlook when those details are available.</p></article>
-              <article><span>02 / JOURNEY</span><h3>Set your route</h3><p>Enter where you are leaving from and where you are going. Compare the available road routes, then choose the one you actually intend to drive.</p></article>
-              <article><span>03 / MODEL</span><h3>Estimate demand</h3><p>The trained Random Forest receives the four journey inputs it was built for: distance, time of day, day of week, and trip time length.</p></article>
-              <article><span>04 / DECISION</span><h3>Review before you go</h3><p>See the model output alongside a separate vehicle-based battery estimate. Save the result to revisit the route later.</p></article>
-            </div>
-          </section>
+<div class="ab-head"><h2>How an estimate is made</h2></div>
+<ol class="ab-steps"><li><h3>Choose the car</h3><p>Battery capacity and efficiency become the basis of the calculation.</p></li><li><h3>Set the route</h3><p>Place names are located, then road distance and duration are calculated.</p></li><li><h3>Run the model</h3><p>The model receives distance, departure hour, day of week and trip time.</p></li><li><h3>Review and save</h3><p>Check the arrival charge before driving and keep the result.</p></li></ol>
 
-          <section class="about-editorial about-method">
-            <div class="about-section-heading"><span>02</span><div><h2>Two numbers. Two different jobs.</h2><p>ELYTRA keeps the machine-learning result separate from the battery calculation.</p></div></div>
-            <div class="method-columns">
-              <article><div class="method-label">01 — MACHINE LEARNING</div><h3>What the model predicts</h3><p>The Random Forest uses patterns learned from its training dataset to estimate the target for the journey inputs. Its output is shown in the dataset's original target unit. It is not labelled as kWh unless that unit is verified from the training source.</p><div class="method-foot">DISTANCE / TIME OF DAY / DAY OF WEEK / TRIP TIME LENGTH</div></article>
-              <article><div class="method-label">02 — VEHICLE-BASED CALCULATION</div><h3>What the battery may use</h3><p>When the selected vehicle has a known efficiency value, ELYTRA multiplies that figure by the route distance to estimate energy demand. The estimate is then compared with gross battery capacity and starting SoC to provide an approximate arrival charge.</p><div class="method-foot">WH/KM × DISTANCE · BATTERY CAPACITY · STARTING SOC</div></article>
-            </div>
-            <div class="about-callout"><b>Why separate them?</b><p>The model output comes from learned dataset patterns. The battery estimate comes from vehicle specifications and a simple energy calculation. They are related to the same trip, but they are not interchangeable measurements.</p></div>
-          </section>
+<div class="ab-duo"><article class="ab-dark"><h3>Model output</h3><p>Learned from patterns in the training dataset and shown in that dataset's original unit. It is not labelled kWh until the unit is verified.</p></article>
+<article class="ab-card"><h3>Battery estimate</h3><p>Vehicle efficiency multiplied by route distance, then compared with gross capacity and your starting charge.</p><b class="ab-formula">Wh/km × km ÷ 1000 = kWh</b></article></div>
 
-          <section class="about-editorial about-sources">
-            <div class="about-section-heading"><span>03</span><div><h2>Where the information comes from</h2><p>Each source contributes a specific part of the journey plan.</p></div></div>
-            <div class="source-table">
-              <div><b>Vehicle catalogue</b><span>Battery, efficiency, range, drivetrain, and other specifications where supplied by the dataset.</span><small>REFERENCE DATA</small></div>
-              <div><b>OpenStreetMap + Photon</b><span>Searches for place names and converts route endpoints into map locations.</span><small>GEOCODING</small></div>
-              <div><b>OSRM routing</b><span>Provides road geometry, route distance, and estimated travel duration.</span><small>ROUTE ESTIMATE</small></div>
-              <div><b>Browser trip history</b><span>Keeps saved journey inputs and results on this device's browser.</span><small>LOCAL STORAGE</small></div>
-            </div>
-          </section>
+<div class="ab-stats"><div><strong>3</strong><span>route options to compare</span></div><div><strong>4</strong><span>inputs read by the model</span></div><div><strong>2</strong><span>interface languages</span></div></div>
 
-          <section class="about-editorial about-limitations">
-            <div class="about-section-heading"><span>04</span><div><h2>Read the estimate with context</h2><p>What the current version can—and cannot—tell you.</p></div></div>
-            <div class="about-limit-grid">
-              <article><b>Model output</b><p>Its unit and numeric category encodings must match the original training notebook. The model score is a training/evaluation metric, not a guarantee for an individual trip.</p></article>
-              <article><b>Battery outlook</b><p>Uses catalogue efficiency and gross capacity. Usable capacity, battery condition, speed, traffic, elevation, temperature, and cabin climate can change real consumption.</p></article>
-              <article><b>Route duration</b><p>Is a routing-service estimate. It should not be read as live traffic or a promise of arrival time.</p></article>
-              <article><b>Vehicle telemetry</b><p>This web version does not connect to the car's live battery, current, voltage, speed, or GPS sensors.</p></article>
-            </div>
-          </section>
-                    <article class="panel tech-panel"><div class="panel-head"><div><h2>Technology foundation</h2><p>Current project architecture</p></div></div><div class="tech-list"><span>HTML / CSS / JavaScript <small>Frontend</small></span><span>Python + FastAPI <small>Backend API</small></span><span>Scikit-learn <small>Machine learning</small></span><span>EV specification dataset <small>Vehicle information</small></span><span>Map services <small>Route visualization</small></span></div></article>
-        </section>
+<div class="ab-head"><h2>Where the data comes from</h2></div>
+<div class="ab-grid"><article class="ab-card"><h3>EV specification dataset</h3><p>Battery, efficiency and range, where the dataset supplies them.</p></article><article class="ab-card"><h3>OpenStreetMap and Photon</h3><p>Turn place names into map locations.</p></article><article class="ab-card"><h3>OSRM routing</h3><p>Road shape, distance and estimated duration.</p></article><article class="ab-card"><h3>Browser storage</h3><p>Trip history stays on this device.</p></article></div>
+
+<div class="ab-head"><h2>Read the estimate with context</h2></div>
+<div class="ab-grid"><article class="ab-card"><h3>Real consumption varies</h3><p>Speed, traffic, elevation, temperature, air conditioning and battery health all matter.</p></article><article class="ab-card"><h3>Duration is not live</h3><p>It comes from the routing service, not from live traffic.</p></article><article class="ab-card"><h3>No car telemetry</h3><p>This web version does not read your car's battery, speed or GPS sensors.</p></article><article class="ab-card"><h3>Scores are not guarantees</h3><p>Evaluation metrics describe the model, not one particular trip.</p></article></div>
+
+<div class="ab-end"><div><h2>Ready for your next drive?</h2><p>Built with HTML, CSS and JavaScript, a Python FastAPI backend and scikit-learn.</p></div><button class="ab-btn" onclick="nav('trip-planner')">Start planning</button></div>
+</div></section>
 
         <section class="page" id="page-settings">
           <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Settings.</h1><p class="muted">Configure the frontend connection and appearance.</p></div></div>
