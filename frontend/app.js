@@ -253,7 +253,5 @@ for(const [en,id] of Object.entries({"Battery on arrival": "Sisa baterai saat ti
 translateNode($("page-about"));
 (()=>{const v=$("abVideo");if(!v||matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData)return;let seen=false;const sync=()=>{if(seen&&!document.hidden&&!$("introScreen"))v.play().catch(()=>{});else v.pause();};new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;sync();}).observe(v);document.addEventListener("visibilitychange",sync);new MutationObserver(sync).observe(document.body,{childList:true});})();
 
-// About: grafik estimasi mengikuti slider daya awal (contoh 157 km, 141 Wh/km, 94,9 kWh)
-(()=>{const s=$("abStart");if(!s)return;const used=157*141/1000/94.9*100;s.addEventListener("input",()=>{const a=+s.value,b=a-used,y=p=>(200-p*2).toFixed(1),d=`M0 ${y(a)}L600 ${y(b)}`;$("abStartVal").textContent=a+"%";$("abArrive").textContent=b.toFixed(1)+"%";$("abRing").style.setProperty("--p",b);$("abLine").setAttribute("d",d);$("abArea").setAttribute("d",d+"V200H0Z");});})();
 Object.entries({"Know your range":"Kenali daya jelajah","before you leave.":"sebelum berangkat.","Battery at departure":"Daya saat berangkat","Battery level along the route":"Level baterai sepanjang rute"}).forEach(([en,id])=>{languagePairs[en]=id;languageReverse[id]=en;});
 translateNode($("page-about"));
